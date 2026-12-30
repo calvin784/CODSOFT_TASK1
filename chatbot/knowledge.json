@@ -1,0 +1,83 @@
+{
+  "glossary": {
+    "nlp|natural language processing": "Natural language processing is how computers work with human language. Pico uses its basic steps: cleaning text, tokenising, stemming, finding entities and scoring sentiment.",
+    "regex|regular expression|regular expressions|pattern matching": "A regular expression describes a text pattern. For example `\\d+` matches one or more digits, so it finds 42 in 'room 42'. Most of Pico's rules are regular expressions.",
+    "chatbot|chat bot|rule based chatbot": "A chatbot is a program that holds a conversation. Rule-based chatbots like Pico follow written patterns. AI chatbots learn their behaviour from data.",
+    "python": "Python is a readable, general-purpose programming language used for web apps, data science, automation and AI. Pico is written in it, using only the standard library.",
+    "ai|artificial intelligence": "Artificial intelligence is the field of making computers do tasks that usually need human intelligence, such as understanding language or recognising images.",
+    "ml|machine learning": "Machine learning is a branch of AI where a program learns patterns from data. Pico is the opposite: every pattern is written by hand.",
+    "deep learning": "Deep learning is machine learning with many-layered neural networks. It powers speech recognition, image recognition and large language models.",
+    "llm|large language model": "A large language model is a neural network trained on huge amounts of text to predict the next word. Pico is not one: it uses rules.",
+    "token|tokens|tokenisation|tokenization": "Tokenisation splits text into units called tokens, usually words and numbers. It's the first step in most language processing.",
+    "stemming|stem|lemmatisation|lemmatization": "Stemming cuts words down to a common root, so 'jokes', 'joking' and 'joke' all match the same rule. The inspector panel shows each stem.",
+    "stop words|stopwords|stop word": "Stop words are very common words such as 'the', 'is' and 'to'. Pico ignores them when scoring keywords, because they say little about intent.",
+    "sentiment analysis|sentiment": "Sentiment analysis estimates whether text is positive, negative or neutral. Pico adds up scores from a word list, flips them after 'not', and boosts them after words like 'very'.",
+    "intent|intents|intent recognition": "An intent is the goal behind a message, such as asking the time or wanting a joke. Pico's job is to map each message to the right intent.",
+    "entity|entities|named entity recognition|ner": "Entities are useful details inside a message: numbers, dates, places, amounts and names. Pico finds them with regular expressions.",
+    "api": "An API (application programming interface) is a set of rules for how programs talk to each other. Pico's web page talks to its Python server through a small JSON API.",
+    "json": "JSON is a text format for structured data, using objects in braces and lists in brackets. Pico's rules live in JSON files.",
+    "http": "HTTP is the protocol web browsers and servers use to send pages and data. Pico's server is built on Python's http.server module.",
+    "sql|sqlite|database": "A database stores data so it can be searched and updated. Pico uses SQLite, a database in a single file, to keep your chats, notes and taught rules.",
+    "html": "HTML is the language that structures web pages: headings, paragraphs, buttons and forms.",
+    "css": "CSS describes how web pages look: colours, fonts, spacing and layout. It also powers Pico's animations.",
+    "javascript|js": "JavaScript is the programming language of web browsers. It makes Pico's page interactive.",
+    "algorithm": "An algorithm is a step-by-step procedure for solving a problem, like a recipe a computer can follow.",
+    "recursion": "Recursion is when a function calls itself to solve smaller copies of the same problem. To understand recursion, see recursion.",
+    "variable": "A variable is a named place to store a value in a program, like `score = 10`.",
+    "function": "A function is a named, reusable block of code that takes inputs and returns a result.",
+    "git": "Git is a version control system. It records every change to your code so you can go back, branch and work with others.",
+    "cloud|cloud computing": "Cloud computing means renting computers, storage and services over the internet instead of running your own.",
+    "compiler": "A compiler translates code written by people into instructions a computer can run.",
+    "turing test": "The Turing test, proposed by Alan Turing in 1950, asks whether a machine's conversation can be told apart from a person's.",
+    "eliza": "ELIZA was a 1966 chatbot by Joseph Weizenbaum at MIT. It used pattern matching and substitution, the same idea Pico is built on."
+  },
+  "quiz": {
+    "python": [
+      {"q": "Which keyword checks another condition after an if?", "options": ["else", "elif", "case", "then"], "answer": 1},
+      {"q": "Which module provides regular expressions in Python?", "options": ["regex", "match", "re", "pattern"], "answer": 2},
+      {"q": "Which data type stores key-value pairs?", "options": ["list", "tuple", "set", "dict"], "answer": 3},
+      {"q": "What does len('chat') return?", "options": ["4", "3", "5", "'chat'"], "answer": 0},
+      {"q": "Which of these makes a list?", "options": ["(1, 2)", "{1, 2}", "[1, 2]", "<1, 2>"], "answer": 2},
+      {"q": "What does 7 // 2 give in Python?", "options": ["3.5", "3", "4", "1"], "answer": 1}
+    ],
+    "nlp": [
+      {"q": "What does NLP stand for?", "options": ["Natural language processing", "New logic program", "Network link protocol", "Neural layer processing"], "answer": 0},
+      {"q": "What is splitting text into words called?", "options": ["Compiling", "Hashing", "Tokenisation", "Encryption"], "answer": 2},
+      {"q": "What does \\d match in a regular expression?", "options": ["A letter", "A space", "A dot", "A digit"], "answer": 3},
+      {"q": "Turning 'running' into 'run' is called?", "options": ["Stemming", "Parsing", "Sorting", "Padding"], "answer": 0},
+      {"q": "Which early chatbot was built at MIT in the 1960s?", "options": ["ALICE", "ELIZA", "Siri", "Watson"], "answer": 1},
+      {"q": "'not good' is tricky for sentiment because of?", "options": ["Spelling", "Negation", "Length", "Capitals"], "answer": 1}
+    ],
+    "science": [
+      {"q": "What is the chemical symbol for gold?", "options": ["Go", "Gd", "Au", "Ag"], "answer": 2},
+      {"q": "Which planet is known as the red planet?", "options": ["Mars", "Venus", "Jupiter", "Mercury"], "answer": 0},
+      {"q": "What gas do plants take in for photosynthesis?", "options": ["Oxygen", "Nitrogen", "Helium", "Carbon dioxide"], "answer": 3},
+      {"q": "How many bones are in an adult human body?", "options": ["106", "206", "306", "186"], "answer": 1},
+      {"q": "What is the boiling point of water at sea level?", "options": ["90 C", "100 C", "110 C", "120 C"], "answer": 1},
+      {"q": "Light from the Sun takes about how long to reach Earth?", "options": ["8 seconds", "8 minutes", "8 hours", "8 days"], "answer": 1}
+    ],
+    "general": [
+      {"q": "How many continents are there?", "options": ["5", "6", "7", "8"], "answer": 2},
+      {"q": "Which is the largest ocean?", "options": ["Atlantic", "Indian", "Arctic", "Pacific"], "answer": 3},
+      {"q": "How many sides does a hexagon have?", "options": ["5", "6", "7", "8"], "answer": 1},
+      {"q": "Which is the national animal of India?", "options": ["Lion", "Elephant", "Tiger", "Peacock"], "answer": 2},
+      {"q": "How many minutes are in a day?", "options": ["1440", "1240", "1640", "1040"], "answer": 0},
+      {"q": "Which number is prime?", "options": ["21", "27", "29", "33"], "answer": 2}
+    ]
+  },
+  "riddles": [
+    {"q": "What has keys but can't open locks?", "answers": ["keyboard", "piano"], "hint": "You might be touching one right now."},
+    {"q": "What has to be broken before you can use it?", "answers": ["egg", "an egg"], "hint": "Breakfast."},
+    {"q": "What gets wetter the more it dries?", "answers": ["towel", "a towel"], "hint": "Bathroom."},
+    {"q": "I'm tall when I'm young and short when I'm old. What am I?", "answers": ["candle", "a candle"], "hint": "It has a flame."},
+    {"q": "What has hands but can't clap?", "answers": ["clock", "a clock", "watch"], "hint": "It's on the wall."},
+    {"q": "What has a neck but no head?", "answers": ["bottle", "a bottle"], "hint": "You drink from it."},
+    {"q": "What can you catch but not throw?", "answers": ["cold", "a cold"], "hint": "Achoo."},
+    {"q": "What has many teeth but can't bite?", "answers": ["comb", "a comb", "zip", "zipper"], "hint": "It's for your hair."},
+    {"q": "What goes up but never comes down?", "answers": ["age", "your age"], "hint": "Birthdays."},
+    {"q": "The more you take, the more you leave behind. What are they?", "answers": ["footsteps", "steps", "footprints"], "hint": "Walking."}
+  ],
+  "hangman": ["python", "algorithm", "variable", "function", "keyboard", "database", "network", "compiler",
+              "internet", "software", "chatbot", "pattern", "library", "browser", "binary", "cursor",
+              "server", "syntax", "module", "pixel", "token", "sentiment", "regex", "intent"]
+}

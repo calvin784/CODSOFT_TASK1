@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pico Chatbot</title>
+<meta name="description" content="A rule-based chatbot with a visible NLP pipeline">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app" data-view="chat" data-persona="pico">
+
+  <!-- ============ Left rail ============ -->
+  <aside class="rail" id="rail" aria-label="Navigation">
+    <div class="brand">
+      <div class="orb orb-sm" aria-hidden="true"><i></i></div>
+      <div>
+        <strong id="brandName">Pico</strong>
+        <small>Rule engine · v2</small>
+      </div>
+      <button class="icon-btn only-mobile" id="closeRail" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <button class="new-chat" id="newChat" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      New chat <kbd>Ctrl K</kbd>
+    </button>
+
+    <nav class="tabs" aria-label="Views">
+      <button type="button" data-view="chat" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button>
+      <button type="button" data-view="studio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7M17 4v6M14 7h6"/></svg>Rule Studio</button>
+      <button type="button" data-view="insights">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button>
+    </nav>
+
+    <section class="rail-section">
+      <h3>Persona</h3>
+      <div class="personas" id="personas" role="radiogroup" aria-label="Persona"></div>
+    </section>
+
+    <section class="rail-section" id="timersBox" hidden>
+      <h3>Timers</h3>
+      <ul class="timers" id="timers"></ul>
+    </section>
+
+    <section class="rail-section history-box">
+      <h3>Chats</h3>
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+        <input id="historySearch" type="search" placeholder="Search chats" aria-label="Search chats">
+      </label>
+      <ul class="history" id="history"></ul>
+    </section>
+
+    <div class="rail-foot">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn" id="voiceBtn" type="button" aria-pressed="false" aria-label="Read replies aloud" title="Read replies aloud">
+        <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+      </button>
+      <button class="icon-btn" id="motionBtn" type="button" aria-pressed="true" aria-label="Animations" title="Animations">
+        <svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+      </button>
+      <span class="db-dot" id="dbStatus" title="Connected">Saved locally</span>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============ Main stage ============ -->
+  <main class="stage">
+
+    <!-- Chat -->
+    <section class="view view-chat" id="view-chat" aria-label="Chat">
+      <header class="chat-head">
+        <button class="icon-btn only-mobile" id="openRail" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="orb orb-md" id="headOrb" aria-hidden="true"><i></i></div>
+        <div class="head-text">
+          <h1 id="botName">Pico</h1>
+          <p id="botStatus"><span class="live-dot"></span><span id="statusText">Online · loading rules</span></p>
+        </div>
+        <div class="head-actions">
+          <div class="menu-wrap">
+            <button class="ghost-btn" id="exportBtn" type="button" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Export</span>
+            </button>
+            <div class="menu" id="exportMenu" hidden>
+              <button type="button" data-export="md">Markdown (.md)</button>
+              <button type="button" data-export="txt">Plain text (.txt)</button>
+              <button type="button" data-export="json">JSON with analysis</button>
+            </div>
+          </div>
+          <button class="ghost-btn" id="inspectBtn" type="button" aria-controls="brain" aria-expanded="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Inspector</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="log" id="log" role="log" aria-live="polite" aria-label="Messages" tabindex="0"></div>
+
+      <div class="composer-wrap">
+        <div class="chips" id="chips" aria-label="Suggested replies"></div>
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="palette" id="palette" role="listbox" aria-label="Commands" hidden></div>
+          <button class="icon-btn mic" id="micBtn" type="button" aria-label="Speak a message" title="Speak a message" hidden>
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+          </button>
+          <label for="box" class="sr-only">Message</label>
+          <input id="box" maxlength="400" placeholder="Message Pico, or type / for commands" aria-autocomplete="list" aria-controls="palette">
+          <span class="live-intent" id="liveIntent" aria-hidden="true"></span>
+          <button class="send" id="sendBtn" type="submit" aria-label="Send">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>
+          </button>
+        </form>
+        <p class="hint">Enter to send · <kbd>/</kbd> commands · <kbd>↑</kbd> last message · click any reply to inspect it</p>
+      </div>
+    </section>
+
+    <!-- Rule Studio -->
+    <section class="view view-studio" id="view-studio" aria-label="Rule Studio" hidden>
+      <header class="view-head">
+        <button class="icon-btn only-mobile" type="button" data-open-rail aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <h1>Rule Studio</h1>
+          <p>Teach Pico new replies, test sentences against the engine and explore every rule.</p>
+        </div>
+      </header>
+      <div class="studio-grid">
+        <article class="panel teach">
+          <h2>Teach a reply</h2>
+          <form id="teachForm" class="stack">
+            <label for="teachTrigger">When someone says</label>
+            <input id="teachTrigger" maxlength="80" placeholder="good night" required>
+            <label for="teachResponse">Pico replies</label>
+            <textarea id="teachResponse" maxlength="300" rows="3" placeholder="Sleep well! See you tomorrow." required></textarea>
+            <div class="row">
+              <button class="primary" type="submit">Save rule</button>
+              <span class="form-note" id="teachNote" role="status"></span>
+            </div>
+          </form>
+          <h3 class="sub">Taught rules <span class="count" id="ruleCount">0</span></h3>
+          <ul class="taught" id="taughtList"></ul>
+        </article>
+
+        <article class="panel analyser">
+          <h2>Sentence analyser</h2>
+          <p class="muted">See how the engine reads a sentence, without sending it or running any rule.</p>
+          <form id="analyseForm" class="row">
+            <label for="analyseBox" class="sr-only">Sentence to analyse</label>
+            <input id="analyseBox" maxlength="400" placeholder="I'm not feeling great, remind me in 5 mins to rest">
+            <button class="primary" type="submit">Analyse</button>
+          </form>
+          <div id="analyseOut" class="analyse-out"></div>
+        </article>
+
+        <article class="panel regex">
+          <h2>Regex playground</h2>
+          <p class="muted">Try a pattern the way Pico's rules work (case-insensitive).</p>
+          <label for="rxPattern">Pattern</label>
+          <input id="rxPattern" class="mono" value="\b(remind|timer) me in (\d+) (min|minutes?)\b" spellcheck="false">
+          <label for="rxText">Test text</label>
+          <textarea id="rxText" rows="3" spellcheck="false">Please remind me in 10 minutes to drink water</textarea>
+          <div class="rx-result" id="rxResult" aria-live="polite"></div>
+        </article>
+
+        <article class="panel library">
+          <div class="row spread">
+            <h2>Rule library <span class="count" id="libCount"></span></h2>
+            <label class="search small">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>
+              <input id="libSearch" type="search" placeholder="Filter rules" aria-label="Filter rules">
+            </label>
+          </div>
+          <div class="lib-filters" id="libFilters"></div>
+          <div class="lib-list" id="libList"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Insights -->
+    <section class="view view-insights" id="view-insights" aria-label="Insights" hidden>
+      <header class="view-head">
+        <button class="icon-btn only-mobile" type="button" data-open-rail aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div>
+          <h1>Insights</h1>
+          <p>How people talk to Pico, from every saved chat on this computer.</p>
+        </div>
+        <button class="ghost-btn" id="refreshStats" type="button">Refresh</button>
+      </header>
+      <div id="insights" class="insights"></div>
+    </section>
+  </main>
+
+  <!-- ============ Inspector ============ -->
+  <aside class="brain" id="brain" aria-label="Inspector">
+    <header class="brain-head">
+      <div>
+        <h2>Under the hood</h2>
+        <p id="brainSub">Send a message to watch the pipeline run.</p>
+      </div>
+      <button class="icon-btn" id="closeBrain" type="button" aria-label="Close inspector">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <ol class="pipeline" id="pipeline" aria-label="Pipeline steps"></ol>
+    <div class="brain-body" id="brainBody">
+      <div class="brain-empty">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 40h20l8-18 12 36 10-26 8 8h42"/></svg>
+        <p>Every reply is chosen by rules you can see. Send a message and each step lights up here.</p>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

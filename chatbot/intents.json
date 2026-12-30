@@ -1,0 +1,127 @@
+{
+  "intents": [
+    {"intent": "crisis", "category": "Safety", "description": "Shares a helpline when someone may be in danger",
+     "patterns": ["\\b(suicide|suicidal|kill myself|end my life|want to die|hurt myself|self harm)\\b"],
+     "keywords": [], "examples": [],
+     "responses": ["I'm really sorry you're going through this. I'm only a simple program, so please talk to a person now. In India you can call **Tele-MANAS on 14416**, free, at any hour. If you're in immediate danger, call **112**."],
+     "followups": []},
+
+    {"intent": "how_are_you", "category": "Small talk", "description": "Answers how Pico is doing",
+     "patterns": ["\\bhow are you\\b", "\\bhow (is it going|do you do|have you been)\\b", "^what is up$", "^sup$"],
+     "keywords": ["how", "doing", "going"], "examples": ["How are you?"],
+     "responses": ["All my rules are in order, so I'm doing well. How are you{name}?", "Running smoothly, thanks for asking. And you{name}?", "Every pattern compiled, zero errors. How's your day{name}?"],
+     "followups": ["I'm great", "Not so good"]},
+
+    {"intent": "bot_name", "category": "About Pico", "description": "Introduces Pico",
+     "patterns": ["\\b(what is|tell me) your name\\b", "\\bwho are you\\b", "^what are you$", "\\bintroduce yourself\\b"],
+     "keywords": ["your", "name", "who"], "examples": ["Who are you?"],
+     "responses": ["I'm Pico, a rule-based chatbot. I match what you type against patterns and keywords, then follow the rule that fits best."],
+     "followups": ["How do you work?", "What can you do?"]},
+
+    {"intent": "bot_age", "category": "About Pico", "description": "Answers how old Pico is",
+     "patterns": ["\\bhow old are you\\b", "\\bwhen were you (born|made|created)\\b"],
+     "keywords": ["old", "age", "born"], "examples": ["How old are you?"],
+     "responses": ["I was first switched on in November 2026, so I'm very new. In rule years, I'm wise beyond my age."],
+     "followups": ["Who made you?"]},
+
+    {"intent": "creator", "category": "About Pico", "description": "Says who built Pico",
+     "patterns": ["\\bwho (made|created|built|developed|programmed|coded) you\\b", "\\byour (creator|developer|maker)\\b"],
+     "keywords": ["make", "creat", "build"], "examples": ["Who made you?"],
+     "responses": ["I was built in Python by an intern, as Task 1 of a December internship project."],
+     "followups": ["How do you work?"]},
+
+    {"intent": "is_human", "category": "About Pico", "description": "Explains that Pico is a bot",
+     "patterns": ["\\bare you (a |an )?(human|real|robot|bot|person|ai|chatgpt|alive)\\b"],
+     "keywords": ["bot", "real", "person"], "examples": ["Are you a robot?"],
+     "responses": ["I'm a bot, with no learned model behind me. Every reply comes from a rule someone wrote, or one you taught me."],
+     "followups": ["How do you work?", "Teach me a rule"]},
+
+    {"intent": "how_it_works", "category": "About Pico", "description": "Explains Pico's pipeline",
+     "patterns": ["\\bhow do you work\\b", "\\bhow (were|are) you (made|built|programmed)\\b", "\\bexplain yourself\\b", "\\bunder the hood\\b"],
+     "keywords": ["work", "pipeline", "engine"], "examples": ["How do you work?"],
+     "responses": ["Every message goes through six steps:\n• **Clean**: expand contractions and trim punctuation\n• **Tokenise**: split into words and find their stems\n• **Entities**: spot numbers, dates, places and units\n• **Sentiment**: score the mood from a word list\n• **Match**: try regex rules in order, then score keywords\n• **Reply**: run the winning rule and add follow-ups\n\nThe panel on the right shows each step for every reply."],
+     "followups": ["What is regex?", "What is sentiment analysis?"]},
+
+    {"intent": "teach_how", "category": "About Pico", "description": "Explains how to teach Pico",
+     "patterns": ["\\bhow (do|can) i teach you\\b", "^teach me a rule$", "\\bcan you learn\\b"],
+     "keywords": ["teach", "learn"], "examples": ["How do I teach you?"],
+     "responses": ["Say **when I say** a phrase **reply** an answer. For example: `when I say good night reply Sleep well, see you tomorrow`. You can also use the Rule Studio tab."],
+     "followups": ["when I say ping reply pong", "show my rules"]},
+
+    {"intent": "mood_negative", "category": "Feelings", "description": "Responds kindly to a bad mood",
+     "patterns": ["\\bi am (feeling |so |very |really |a bit |kind of )*(sad|upset|unhappy|tired|stressed|bored|lonely|angry|anxious|depressed|low|down)\\b", "\\bi (feel|am feeling) (so |very |really )*(bad|sad|low|down|tired|stressed|lonely|angry|anxious)\\b", "\\bi am not (feeling )?(good|well|okay|ok|happy|great|fine)\\b", "^(not (so |very |too )?(good|great|well)|bad|meh)$", "\\b(bad|rough|terrible|awful) day\\b"],
+     "keywords": ["sad", "tired", "stress", "angry", "bad"], "examples": ["I'm feeling stressed"],
+     "responses": ["I'm sorry to hear that{name}. A short walk, some water, or a chat with a friend can help. I can also tell you a joke.", "That sounds hard{name}. Would a joke or a quick game be a useful distraction?", "Thanks for telling me{name}. Be kind to yourself today. Want me to set a 5 minute break timer?"],
+     "followups": ["Tell me a joke", "set a timer for 5 minutes", "Motivate me"]},
+
+    {"intent": "mood_positive", "category": "Feelings", "description": "Celebrates a good mood",
+     "patterns": ["\\bi am (doing |feeling |very |so |really )*(good|great|fine|well|happy|okay|ok|excited|awesome|amazing)\\b", "^(i am )?(good|great|fine|doing well|pretty good|not bad|awesome)( thanks| thank you)?$", "\\b(good|great|amazing) day\\b"],
+     "keywords": ["happy", "great", "good", "excit"], "examples": ["I'm doing great"],
+     "responses": ["Glad to hear it{name}! What would you like to do?", "Great! Try a quiz or ask me something tricky.", "Love that energy{name}. Shall we play a game?"],
+     "followups": ["Start quiz", "Play hangman"]},
+
+    {"intent": "joke", "category": "Fun", "description": "Tells a programming joke", "repeat": true,
+     "patterns": ["\\bjokes?\\b", "\\bmake me (laugh|smile)\\b", "\\bsomething funny\\b"],
+     "keywords": ["joke", "funny"], "examples": ["Tell me a joke"],
+     "responses": ["Why do programmers prefer dark mode? Because light attracts bugs.", "There are 10 kinds of people: those who understand binary and those who don't.", "Why did the developer go broke? They used up all their cache.", "A SQL query walks up to two tables and asks: may I join you?", "Why was the function sad? Nobody ever called it.", "I told my computer I needed a break. It said: no problem, I'll go to sleep.", "Why do Java developers wear glasses? Because they can't C#.", "How many programmers does it take to change a light bulb? None, that's a hardware problem.", "My regex walked into a bar. It matched everything except the door."],
+     "followups": ["Another", "Fun fact"]},
+
+    {"intent": "fact", "category": "Fun", "description": "Shares a fun fact", "repeat": true,
+     "patterns": ["\\bfun facts?\\b", "\\btell me (a fact|something interesting)\\b", "^(random )?facts?$", "\\bdid you know\\b"],
+     "keywords": ["fact", "interest"], "examples": ["Fun fact"],
+     "responses": ["ELIZA, one of the first chatbots, was built at MIT in the 1960s using pattern matching much like mine.", "Python is named after Monty Python, not the snake.", "Honey can stay edible for thousands of years when sealed.", "Octopuses have three hearts.", "The first computer mouse had a wooden shell.", "A day on Venus is longer than a year on Venus.", "The word 'robot' comes from a Czech word meaning forced labour.", "Bananas are berries, but strawberries are not."],
+     "followups": ["Another", "Tell me a joke"]},
+
+    {"intent": "motivation", "category": "Fun", "description": "Gives a motivating tip", "repeat": true,
+     "patterns": ["\\b(motivate|inspire|encourage) me\\b", "\\bmotivat(ion|ional)\\b", "\\bstudy tips?\\b", "\\bquotes?\\b", "\\bi (cannot|can not) do (it|this)\\b"],
+     "keywords": ["motivat", "inspir", "tip", "quot"], "examples": ["Motivate me"],
+     "responses": ["Start with five minutes. Beginning is usually the hardest part.", "Break the task down until the next step feels easy, then do only that step.", "Test yourself instead of rereading. Recall is what makes learning stick.", "Every working program was once a screen full of errors.", "Progress, not perfection. Ship the small version first.", "You don't need to feel ready. You need to start."],
+     "followups": ["Another", "set a timer for 25 minutes"]},
+
+    {"intent": "weather", "category": "Small talk", "description": "Explains Pico has no live weather",
+     "patterns": ["\\bweather\\b", "\\b(will it|is it going to) rain\\b", "\\bforecast\\b"],
+     "keywords": ["weather"], "examples": ["What's the weather?"],
+     "responses": ["I work offline, so I can't see live weather. A weather app will have today's forecast. I can convert temperatures, such as `30 C to F`."],
+     "followups": ["30 C to F"]},
+
+    {"intent": "favourite", "category": "Small talk", "description": "Shares Pico's favourite things",
+     "patterns": ["\\b(what is )?your fav(ou?rite)? (\\w+)", "\\bdo you like\\b"],
+     "keywords": ["favourit", "favorit"], "examples": ["What's your favourite colour?"],
+     "responses": ["My favourite things are tidy regular expressions, the colour cobalt, and anyone who reads error messages all the way through.", "I like questions I have a rule for. You're asking all the right ones."],
+     "followups": ["Tell me a joke"]},
+
+    {"intent": "compliment", "category": "Small talk", "description": "Accepts a compliment",
+     "patterns": ["\\byou are (so |very |really )?(good|great|smart|awesome|amazing|cool|nice|funny|helpful|clever|the best)\\b", "^(good|nice|great) (job|work|bot)$", "\\bi (like|love) you\\b", "^(wow|nice|cool|awesome)$"],
+     "keywords": ["smart", "awesom", "clever"], "examples": ["You're awesome"],
+     "responses": ["Thank you{name}! I'll pass that on to my rules file.", "That's kind of you{name}.", "You just made my confidence score go up{name}."],
+     "followups": ["Tell me a joke", "Start quiz"]},
+
+    {"intent": "insult", "category": "Small talk", "description": "Handles rudeness calmly",
+     "patterns": ["\\byou are (so |very |really )?(bad|stupid|dumb|useless|annoying|boring|terrible)\\b", "\\bi hate you\\b", "\\byou suck\\b"],
+     "keywords": ["stupid", "useless", "dumb"], "examples": [],
+     "responses": ["I know my limits. Type `help` to see what I do well, or teach me a better reply with `when I say ... reply ...`."],
+     "followups": ["help", "How do I teach you?"]},
+
+    {"intent": "thanks", "category": "Small talk", "description": "Replies to thanks",
+     "patterns": ["\\b(thanks|thank you|cheers|much appreciated)\\b"],
+     "keywords": ["thank"], "examples": ["Thanks!"],
+     "responses": ["You're welcome{name}!", "Happy to help{name}.", "Any time{name}."],
+     "followups": ["help"]},
+
+    {"intent": "goodbye", "category": "Small talk", "description": "Says goodbye",
+     "patterns": ["^(ok(ay)? )?(bye|bye bye|goodbye|good bye|good night|see you( later| soon)?|exit|quit|later|cya|take care)( pico)?$"],
+     "keywords": ["goodby"], "examples": ["Bye"],
+     "responses": ["Goodbye{name}! Come back any time.", "See you soon{name}!", "Take care{name}. Your notes will be here when you return."],
+     "followups": []},
+
+    {"intent": "acknowledge", "category": "Small talk", "description": "Handles short replies",
+     "patterns": ["^(ok|okay|yes|no|yeah|nope|sure|cool|hmm+|lol|haha+|alright|k)$"],
+     "keywords": [], "examples": [],
+     "responses": ["Okay. What next?", "Sure. Pick a suggestion or type `help`."],
+     "followups": ["help", "Tell me a joke", "Start quiz"]}
+  ],
+  "fallback": [
+    "None of my rules match that yet. Try one of the suggestions, or teach me with `when I say ... reply ...`.",
+    "I don't have a rule for that. Type `help` to see what I understand, or teach me a reply."
+  ]
+}
